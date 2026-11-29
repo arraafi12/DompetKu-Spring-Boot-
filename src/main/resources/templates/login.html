@@ -14,9 +14,10 @@
 
             <!-- Logo DompetKu -->
             <div class="auth-brand">
-                <img th:src="@{/images/logo dompetku.png}"
-                     alt="Logo DompetKu"
-                     class="logo-dompetku">
+                <img
+                    th:src="@{/images/logo dompetku.png}"
+                    alt="Logo DompetKu"
+                    class="logo-dompetku">
             </div>
 
             <!-- Heading -->
@@ -36,9 +37,10 @@
             </p>
 
             <!-- Pesan Error -->
-            <p class="message error"
-               th:if="${error}"
-               th:text="${error}">
+            <p
+                class="message error"
+                th:if="${error}"
+                th:text="${error}">
             </p>
 
             <!-- Form Login -->
@@ -47,7 +49,6 @@
                 <!-- Email -->
                 <div class="form-group">
                     <label for="email">Alamat Email</label>
-
                     <input
                         type="email"
                         id="email"
@@ -70,6 +71,7 @@
                             autocomplete="current-password"
                             required>
 
+                        <!-- Tombol Satu Ikon Mata -->
                         <button
                             type="button"
                             class="toggle-password"
@@ -77,24 +79,32 @@
                             aria-label="Tampilkan password"
                             aria-pressed="false">
 
-                            <!-- Ikon Mata Terbuka -->
-                            <svg class="eye-open"
-                                 viewBox="0 0 24 24"
-                                 aria-hidden="true">
-                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
+                            <svg
+                                class="eye-icon"
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true">
 
-                            <!-- Ikon Mata Dicoret -->
-                            <svg class="eye-closed"
-                                 viewBox="0 0 24 24"
-                                 aria-hidden="true">
-                                <path d="M3 3l18 18"/>
-                                <path d="M10.6 10.6a2 2 0 002.8 2.8"/>
-                                <path d="M9.9 5.2A11 11 0 0121 12a11 11 0 01-3.2 4.2"/>
-                                <path d="M6.2 6.2A11 11 0 003 12a11 11 0 0018 0"/>
-                            </svg>
+                                <path
+                                    class="eye-shape"
+                                    d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
 
+                                <circle
+                                    class="eye-pupil"
+                                    cx="12"
+                                    cy="12"
+                                    r="3"/>
+
+                                <path
+                                    class="eye-slash"
+                                    d="M3 3l18 18"/>
+
+                            </svg>
                         </button>
                     </div>
                 </div>
@@ -108,13 +118,8 @@
 
             <!-- Link Pemulihan Email dan Password -->
             <div class="auth-links">
-                <a th:href="@{/forgot-email}">
-                    Lupa Email?
-                </a>
-
-                <a th:href="@{/forgot-password}">
-                    Lupa Password?
-                </a>
+                <a th:href="@{/forgot-email}">Lupa Email?</a>
+                <a th:href="@{/forgot-password}">Lupa Password?</a>
             </div>
 
             <!-- Garis Pemisah -->
@@ -129,7 +134,7 @@
         </section>
     </main>
 
-    <!-- JavaScript Ikon Mata -->
+    <!-- JavaScript -->
     <script th:src="@{/js/auth.js}"></script>
 
 </body>

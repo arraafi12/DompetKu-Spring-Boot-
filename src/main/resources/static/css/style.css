@@ -26,34 +26,15 @@ body {
 .sidebar {
     width: 245px;
     min-width: 245px;
-    background: #172554;
-    color: white;
+     background: #14532d;
+    color: #ffffff;
     padding: 28px 20px;
     display: flex;
     flex-direction: column;
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 22px;
-    font-weight: bold;
-    margin-bottom: 55px;
-}
-
-.brand-icon {
-    background: #38bdf8;
-    color: #172554;
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    display: grid;
-    place-items: center;
-}
-
 .menu-label {
-    color: #94a3b8;
+    color: #bbf7d0;
     font-size: 11px;
     letter-spacing: 1.5px;
     margin-bottom: 15px;
@@ -66,24 +47,28 @@ nav {
 }
 
 .nav-link {
-    color: #cbd5e1;
+    color: #e2e8f0;
     text-decoration: none;
     padding: 13px;
     border-radius: 9px;
     display: flex;
     gap: 13px;
     align-items: center;
-    transition: 0.2s;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .nav-link span {
     font-size: 18px;
 }
 
-.nav-link:hover,
+.nav-link:hover {
+    background: #166534;
+    color: #ffffff;
+}
+
 .nav-link.active {
-    background: #2563eb;
-    color: white;
+    background: #16a34a;
+    color: #ffffff;
 }
 
 .sidebar-bottom {
@@ -94,7 +79,7 @@ nav {
     display: flex;
     align-items: center;
     gap: 12px;
-    border-top: 1px solid #334155;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
     padding-top: 20px;
 }
 
@@ -102,8 +87,8 @@ nav {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: #38bdf8;
-    color: #172554;
+    background: #dcfce7;
+    color: #14532d;
     display: grid;
     place-items: center;
     font-weight: bold;
@@ -114,8 +99,12 @@ nav {
     display: block;
 }
 
+.profile strong {
+    color: #ffffff;
+}
+
 .profile small {
-    color: #94a3b8;
+    color: #bbf7d0;
     margin-top: 4px;
 }
 
