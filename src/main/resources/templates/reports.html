@@ -12,8 +12,8 @@
 
     <!-- Sidebar -->
     <aside class="sidebar">
-        <h2 class="brand">DompetKu</h2>
-
+        <p class="menu-label">MENU UTAMA</p>
+        
         <nav>
             <a th:href="@{ / }" class="nav-link">Dashboard</a>
             <a th:href="@{/transactions}" class="nav-link">Transaksi</a>
@@ -102,7 +102,7 @@
             <div class="summary-card">
                 <h3>Total Pemasukan</h3>
                 <p class="income-text"
-                   th:text="'Rp ' + ${#numbers.formatDecimal(totalIncome, 0, 'POINT', 2, 'COMMA')}">
+                   th:text="'Rp ' + ${#numbers.formatDecimal(totalIncome, 0, 'POINT', 0, 'COMMA')}">
                     Rp 0
                 </p>
             </div>
@@ -110,14 +110,14 @@
             <div class="summary-card">
                 <h3>Total Pengeluaran</h3>
                 <p class="expense-text"
-                   th:text="'Rp ' + ${#numbers.formatDecimal(totalExpense, 0, 'POINT', 2, 'COMMA')}">
+                   th:text="'Rp ' + ${#numbers.formatDecimal(totalExpense, 0, 'POINT', 0, 'COMMA')}">
                     Rp 0
                 </p>
             </div>
 
             <div class="summary-card">
                 <h3>Sisa Saldo</h3>
-                <p th:text="'Rp ' + ${#numbers.formatDecimal(balance, 0, 'POINT', 2, 'COMMA')}">
+                <p th:text="'Rp ' + ${#numbers.formatDecimal(balance, 0, 'POINT', 0, 'COMMA')}">
                     Rp 0
                 </p>
             </div>
@@ -155,7 +155,7 @@
                                 </span>
                             </td>
 
-                            <td th:text="'Rp ' + ${#numbers.formatDecimal(item.amount, 0, 'POINT', 2, 'COMMA')}"></td>
+                            <td th:text="'Rp ' + ${#numbers.formatDecimal(item.amount, 0, 'POINT', 0, 'COMMA')}"></td>
                         </tr>
 
                         <tr th:if="${#lists.isEmpty(transactions)}">
@@ -168,11 +168,6 @@
             </div>
 
         </section>
-
-        <!-- Footer laporan -->
-        <div class="report-footer">
-            <p>Dicetak dari aplikasi DompetKu</p>
-        </div>
 
     </main>
 </div>

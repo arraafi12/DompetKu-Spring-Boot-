@@ -3,6 +3,8 @@ package com.dompetku.controller;
 import com.dompetku.entity.Transaction;
 import com.dompetku.service.TransactionService;
 
+import jakarta.servlet.http.HttpSession;
+
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.text.NumberFormat;
@@ -49,7 +51,14 @@ public class ReportController {
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
             LocalDate endDate,
 
-            Model model) {
+            Model model,
+            HttpSession session) {
+
+        Long userId = (Long) session.getAttribute("userId");
+
+        if (userId == null) {
+            return "redirect:/login";
+        }
 
         LocalDate today = LocalDate.now();
 
@@ -62,7 +71,9 @@ public class ReportController {
         }
 
         List<Transaction> transactions =
-                transactionService.getTransactionsByPeriod(startDate, endDate);
+                transactionService.getTransactionsByPeriod(
+                        userId, startDate, endDate
+                );
 
         BigDecimal totalIncome = transactions.stream()
                 .filter(t -> "PEMASUKAN".equals(t.getType()))
@@ -95,9 +106,19 @@ public class ReportController {
 
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-            LocalDate endDate) {
+            LocalDate endDate,
+
+            HttpSession session) {
 
         try {
+            Long userId = (Long) session.getAttribute("userId");
+
+            if (userId == null) {
+                return ResponseEntity.status(401)
+                        .body("Silakan login terlebih dahulu."
+                                .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            }
+
             LocalDate today = LocalDate.now();
 
             if (startDate == null) {
@@ -108,9 +129,11 @@ public class ReportController {
                 endDate = today;
             }
 
-            // Mengambil transaksi semua pengguna berdasarkan periode
+            // Mengambil transaksi milik pengguna berdasarkan periode
             List<Transaction> transactions =
-                    transactionService.getTransactionsByPeriod(startDate, endDate);
+                    transactionService.getTransactionsByPeriod(
+                            userId, startDate, endDate
+                    );
 
             // Menghitung total pemasukan
             BigDecimal totalIncome = transactions.stream()
@@ -130,6 +153,8 @@ public class ReportController {
             // Format mata uang Rupiah
             NumberFormat currencyFormat =
                     NumberFormat.getCurrencyInstance(new Locale("id", "ID"));
+            currencyFormat.setMaximumFractionDigits(0);
+            currencyFormat.setMinimumFractionDigits(0);
 
             DateTimeFormatter dateFormatter =
                     DateTimeFormatter.ofPattern("dd-MM-yyyy");
@@ -159,14 +184,14 @@ public class ReportController {
 
             // Mengambil file JRXML dari folder resources/reports
             ClassPathResource resource = new ClassPathResource(
-                    "reports/LaporanTransaksiDompetKu_Dinamis1.jrxml"
+                    "reports/LaporanTransaksiDompetKu_Dinamis1_revisi4.jrxml"
             );
 
             if (!resource.exists()) {
                 throw new IllegalStateException(
                         "File JRXML tidak ditemukan. Pastikan file berada di "
                         + "src/main/resources/reports/ dan bernama "
-                        + "LaporanTransaksiDompetKu_Dinamis1.jrxml"
+                        + "LaporanTransaksiDompetKu_Dinamis1_revisi4.jrxml"
                 );
             }
 
@@ -198,10 +223,8 @@ public class ReportController {
 
         } catch (Exception e) {
 
-            // Menampilkan penyebab error di Output NetBeans
             e.printStackTrace();
 
-            // Pesan sementara untuk pemeriksaan error
             String errorMessage = e.getClass().getName()
                     + ": " + e.getMessage();
 

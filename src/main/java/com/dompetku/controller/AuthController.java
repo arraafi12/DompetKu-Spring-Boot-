@@ -46,6 +46,9 @@ public class AuthController {
 
             // Session berakhir setelah 30 menit tidak aktif
             session.setMaxInactiveInterval(30 * 60);
+            
+            System.out.println("LOGIN BERHASIL");
+            System.out.println("SESSION USER ID: "+ session.getAttribute("userId"));
 
             return "redirect:/";
 

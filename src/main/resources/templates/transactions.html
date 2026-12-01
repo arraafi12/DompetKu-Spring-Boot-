@@ -20,27 +20,17 @@
 
         <nav>
             <a th:href="@{/}" class="nav-link">
-                <span>▦</span> Dashboard
+                Dashboard
             </a>
 
             <a th:href="@{/transactions}" class="nav-link active">
-                <span>↔</span> Transaksi
+                Transaksi
             </a>
 
             <a th:href="@{/reports}" class="nav-link">
-                <span>▤</span> Laporan
+                Laporan Keuangan
             </a>
         </nav>
-
-        <div class="sidebar-bottom">
-            <div class="profile">
-                <div class="avatar">U</div>
-                <div>
-                    <strong>Pengguna</strong>
-                    <small>Personal Account</small>
-                </div>
-            </div>
-        </div>
 
     </aside>
 
@@ -54,9 +44,21 @@
             </div>
 
             <a th:href="@{/transactions/new}" class="add-button">
-                + Tambah Transaksi
+                Tambah Transaksi
             </a>
         </header>
+
+        <!-- NOTIFIKASI BERHASIL -->
+        <div th:if="${successMessage}"
+             class="alert alert-success"
+             th:text="${successMessage}">
+        </div>
+
+        <!-- NOTIFIKASI GAGAL -->
+        <div th:if="${errorMessage}"
+             class="alert alert-danger"
+             th:text="${errorMessage}">
+        </div>
 
         <!-- SEARCH AND FILTER -->
         <section class="transaction-section">

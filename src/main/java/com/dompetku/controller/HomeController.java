@@ -18,20 +18,37 @@ public class HomeController {
     @GetMapping("/")
     public String home(Model model, HttpSession session) {
 
-        model.addAttribute("totalIncome",
-                transactionService.getTotalIncome());
+        Long userId = (Long) session.getAttribute("userId");
+        System.out.println("HOME SESSION USER ID: " + userId);
 
-        model.addAttribute("totalExpense",
-                transactionService.getTotalExpense());
+        if (userId == null) {
+            return "redirect:/login";
+        }
 
-        model.addAttribute("balance",
-                transactionService.getBalance());
+        model.addAttribute(
+                "totalIncome",
+                transactionService.getTotalIncome(userId)
+        );
 
-        model.addAttribute("transactions",
-                transactionService.getAllTransactions());
+        model.addAttribute(
+                "totalExpense",
+                transactionService.getTotalExpense(userId)
+        );
 
-        model.addAttribute("userName",
-                session.getAttribute("userName"));
+        model.addAttribute(
+                "balance",
+                transactionService.getBalance(userId)
+        );
+
+        model.addAttribute(
+                "transactions",
+                transactionService.getAllTransactions(userId)
+        );
+
+        model.addAttribute(
+                "userName",
+                session.getAttribute("userName")
+        );
 
         return "index";
     }

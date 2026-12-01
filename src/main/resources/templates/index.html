@@ -15,24 +15,20 @@
 
         <!-- Sidebar -->
         <aside class="sidebar">
-            <div class="brand">
-                <div class="brand-icon">D</div>
-                <span>DompetKu</span>
-            </div>
 
             <p class="menu-label">MENU UTAMA</p>
 
             <nav>
                 <a th:href="@{/}" class="nav-link active">
-                    <span>▦</span> Dashboard
+                Dashboard
                 </a>
 
                 <a th:href="@{/transactions}" class="nav-link">
-                    <span>↔</span> Transaksi
+                Transaksi
                 </a>
 
                 <a th:href="@{/reports}" class="nav-link">
-                    <span>▤</span> Laporan
+                Laporan Keuangan
                 </a>
             </nav>
 
@@ -106,8 +102,8 @@
             <section class="transaction-section chart-section">
                 <div class="section-heading">
                     <div>
-                        <h2>Grafik Pemasukan dan Pengeluaran</h2>
-                        <p>Perbandingan total pemasukan dan pengeluaran</p>
+                        <h2>Grafik Pemasukan, Pengeluaran, dan Total Saldo</h2>
+                        <p>Perbandingan Total Pemasukan, Total Pengeluaran, dan Total Saldo</p>
                     </div>
                 </div>
 
@@ -126,7 +122,7 @@
                     </div>
 
                     <a th:href="@{/transactions/new}" class="add-button">
-                        + Tambah Transaksi
+                    Tambah Transaksi
                     </a>
                 </div>
 
@@ -193,19 +189,20 @@
     <script th:inline="javascript">
         const totalIncome = Number(/*[[${totalIncome}]]*/ 0);
         const totalExpense = Number(/*[[${totalExpense}]]*/ 0);
-
+        const balance = Number(/*[[${balance}]]*/ 0);
         const chartElement = document.getElementById('financeChart');
 
         new Chart(chartElement, {
             type: 'bar',
             data: {
-                labels: ['Pemasukan', 'Pengeluaran'],
+                labels: ['Pemasukan', 'Pengeluaran', 'Total Saldo'],
                 datasets: [{
                     label: 'Jumlah Uang (Rp)',
-                    data: [totalIncome, totalExpense],
+                    data: [totalIncome, totalExpense, balance],
                     backgroundColor: [
                         '#16a34a',
-                        '#ef4444'
+                        '#ef4444',
+                        '#2563eb'
                     ],
                     borderRadius: 8,
                     barThickness: 65

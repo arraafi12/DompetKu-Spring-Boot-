@@ -27,15 +27,20 @@ public class Transaction {
     @Column(length = 255)
     private String description;
 
+    // Relasi transaksi dengan pengguna
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
+
     public Transaction() {
     }
 
     public Long getId() {
         return id;
     }
-    
+
     public void setId(Long id) {
-    this.id = id;
+        this.id = id;
     }
 
     public LocalDate getTransactionDate() {
@@ -76,5 +81,13 @@ public class Transaction {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

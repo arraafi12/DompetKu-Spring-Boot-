@@ -26,7 +26,7 @@ body {
 .sidebar {
     width: 245px;
     min-width: 245px;
-     background: #14532d;
+    background: #14532d;
     color: #ffffff;
     padding: 28px 20px;
     display: flex;
@@ -62,7 +62,7 @@ nav {
 }
 
 .nav-link:hover {
-    background: #166534;
+    background: #16a34a;
     color: #ffffff;
 }
 
@@ -225,7 +225,7 @@ nav {
 .add-button {
     display: inline-block;
     border: none;
-    background: #2563eb;
+    background: #14532d;
     color: white;
     padding: 12px 17px;
     border-radius: 8px;
@@ -237,7 +237,7 @@ nav {
 }
 
 .add-button:hover {
-    background: #1d4ed8;
+    background: #16a34a;
 }
 
 /* =========================================
@@ -411,7 +411,7 @@ tbody tr:hover {
 }
 
 .save-button {
-    background: #2563eb;
+    background: #166534;
     color: white;
     border: none;
     padding: 12px 20px;
@@ -423,7 +423,7 @@ tbody tr:hover {
 }
 
 .save-button:hover {
-    background: #1d4ed8;
+    background: #16a34a;
 }
 
 .cancel-button {
@@ -579,7 +579,7 @@ tbody tr:hover {
 ========================================= */
 
 .print-button {
-    background: #2563eb;
+    background: #166534;
     color: white;
     border: none;
     padding: 11px 18px;
@@ -591,7 +591,7 @@ tbody tr:hover {
 }
 
 .print-button:hover {
-    background: #1d4ed8;
+    background: #16a34a;
 }
 
 /* =========================================
@@ -876,3 +876,26 @@ footer {
     margin-top: 25px;
 }
 
+/* =========================================
+   21. NOTIFIKASI BERHASIL DAN GAGAL
+========================================= */
+
+.alert {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.alert-success {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.alert-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
