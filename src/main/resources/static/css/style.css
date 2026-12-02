@@ -899,3 +899,120 @@ footer {
     color: #991b1b;
     border: 1px solid #fecaca;
 }
+
+/* =========================================
+   22. MODAL KONFIRMASI HAPUS TRANSAKSI
+========================================= */
+
+.delete-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: 90%;
+    max-width: 420px;
+    max-height: fit-content;
+
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.20);
+}
+
+.delete-modal[open] {
+    display: block;
+}
+
+.delete-modal::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.delete-modal-content {
+    padding: 32px;
+    text-align: center;
+}
+
+.delete-modal-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.delete-modal-content h2 {
+    margin: 0 0 12px;
+    color: #1e293b;
+    font-size: 22px;
+}
+
+.delete-modal-content p {
+    margin: 0 0 26px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.delete-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.modal-cancel-button,
+.modal-delete-button {
+    min-width: 115px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.modal-cancel-button {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.modal-cancel-button:hover {
+    background: #e2e8f0;
+}
+
+.modal-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.modal-delete-button:hover {
+    background: #b91c1c;
+}
+
+@media (max-width: 480px) {
+    .delete-modal-content {
+        padding: 25px 20px;
+    }
+
+    .delete-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal-cancel-button,
+    .modal-delete-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

@@ -235,7 +235,7 @@
 
                                 <a th:href="@{/transactions/delete/{id}(id=${item.id})}"
                                    class="delete-link"
-                                   onclick="return confirm('Yakin ingin menghapus transaksi ini?')">
+                                   onclick="openDeleteModal(this.href); return false;">
                                     Hapus
                                 </a>
                             </td>
@@ -264,6 +264,57 @@
     </main>
 
 </div>
+
+<!-- MODAL KONFIRMASI HAPUS -->
+<dialog id="deleteModal" class="delete-modal">
+
+    <div class="delete-modal-content">
+
+        <div class="delete-modal-icon">
+            !
+        </div>
+
+        <h2>Hapus Transaksi?</h2>
+
+        <p>
+            Apakah kamu yakin ingin menghapus transaksi ini?
+            Transaksi yang sudah dihapus tidak dapat dikembalikan.
+        </p>
+
+        <div class="delete-modal-actions">
+
+            <button type="button"
+                    class="modal-cancel-button"
+                    onclick="closeDeleteModal()">
+                Batal
+            </button>
+
+            <a href="#"
+               id="confirmDeleteButton"
+               class="modal-delete-button">
+                Ya, Hapus
+            </a>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<!-- JAVASCRIPT MODAL -->
+<script>
+    const deleteModal = document.getElementById("deleteModal");
+    const confirmDeleteButton = document.getElementById("confirmDeleteButton");
+
+    function openDeleteModal(deleteUrl) {
+        confirmDeleteButton.href = deleteUrl;
+        deleteModal.showModal();
+    }
+
+    function closeDeleteModal() {
+        deleteModal.close();
+    }
+</script>
 
 </body>
 </html>
